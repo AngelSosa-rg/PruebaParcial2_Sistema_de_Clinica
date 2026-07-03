@@ -1,0 +1,160 @@
+<div class="contenedor">
+  <div class="encabezado-pagina">
+    <div>
+      <span class="subtitulo">Módulo de atención médica</span>
+      <h1>Gestión de Consultas</h1>
+    </div>
+  </div>
+
+  <div class="formulario">
+    <div class="titulo-seccion">
+      <div class="icono-seccion">📋</div>
+      <div>
+        <h2>{{ editando ? 'Editar Consulta' : 'Registrar Consulta' }}</h2>
+        <p>Complete los datos para agendar o actualizar una consulta médica.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="guardarConsulta()">
+
+      <div class="campo">
+        <label>Paciente</label>
+        <select name="pacienteId" [(ngModel)]="consulta.pacienteId">
+          <option [ngValue]="0">Seleccione un paciente</option>
+          <option *ngFor="let p of pacientes" [ngValue]="p.pacienteId">
+            {{ p.nombre }} {{ p.apellido }}
+          </option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Médico</label>
+        <select name="medicoId" [(ngModel)]="consulta.medicoId">
+          <option [ngValue]="0">Seleccione un médico</option>
+          <option *ngFor="let m of medicos" [ngValue]="m.medicoId">
+            {{ m.nombre }} - {{ m.especialidad }}
+          </option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Fecha</label>
+        <input 
+          type="date"
+          name="fecha"
+          [(ngModel)]="consulta.fecha">
+      </div>
+
+      <div class="campo">
+        <label>Hora</label>
+        <input 
+          type="time"
+          name="hora"
+          [(ngModel)]="consulta.hora">
+      </div>
+
+      <div class="campo completo">
+        <label>Motivo</label>
+        <input 
+          type="text"
+          name="motivo"
+          [(ngModel)]="consulta.motivo"
+          placeholder="Ingrese el motivo de la consulta">
+      </div>
+
+      <div class="campo">
+        <label>Diagnóstico</label>
+        <textarea 
+          name="diagnostico"
+          [(ngModel)]="consulta.diagnostico"
+          placeholder="Ingrese el diagnóstico"></textarea>
+      </div>
+
+      <div class="campo">
+        <label>Tratamiento</label>
+        <textarea 
+          name="tratamiento"
+          [(ngModel)]="consulta.tratamiento"
+          placeholder="Ingrese el tratamiento"></textarea>
+      </div>
+
+      <div class="campo">
+        <label>Estado</label>
+        <select name="estado" [(ngModel)]="consulta.estado">
+          <option value="Pendiente">Pendiente</option>
+          <option value="Atendida">Atendida</option>
+          <option value="Cancelada">Cancelada</option>
+        </select>
+      </div>
+
+      <div class="botones-form">
+        <button type="submit" class="btn-guardar">
+          {{ editando ? 'Actualizar consulta' : 'Guardar consulta' }}
+        </button>
+
+        <button type="button" class="btn-cancelar" (click)="limpiarFormulario()" *ngIf="editando">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="tabla">
+    <div class="titulo-seccion">
+      <div class="icono-seccion">🩺</div>
+      <div>
+        <h2>Lista de Consultas</h2>
+        <p>Consulta, edita o elimina las atenciones registradas.</p>
+      </div>
+    </div>
+
+    <input 
+      type="text"
+      class="buscador"
+      placeholder="Buscar consulta por paciente, médico, fecha, motivo o estado..."
+      [(ngModel)]="filtroConsulta">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Paciente</th>
+          <th>Médico</th>
+          <th>Especialidad</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Motivo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of consultasFiltradas()">
+          <td>{{ c.consultaId }}</td>
+          <td>{{ c.paciente?.nombre }} {{ c.paciente?.apellido }}</td>
+          <td>{{ c.medico?.nombre }}</td>
+          <td>{{ c.medico?.especialidad }}</td>
+          <td>{{ c.fecha }}</td>
+          <td>{{ c.hora }}</td>
+          <td>{{ c.motivo }}</td>
+          <td>
+            <span 
+              class="estado"
+              [ngClass]="{
+                'pendiente': c.estado === 'Pendiente',
+                'atendida': c.estado === 'Atendida',
+                'cancelada': c.estado === 'Cancelada'
+              }">
+              {{ c.estado }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-editar" (click)="editarConsulta(c)">Editar</button>
+            <button class="btn-eliminar" (click)="eliminarConsulta(c.consultaId!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

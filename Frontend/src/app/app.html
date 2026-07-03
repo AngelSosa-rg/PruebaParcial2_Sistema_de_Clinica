@@ -1,0 +1,21 @@
+<nav class="menu">
+  <div class="logo">
+    <div class="logo-icono">+</div>
+    <div>
+      <h2>Clínica Santo Domingo - Angel Sosa
+      </h2>
+      <span>Sistema Médico Integral</span>
+    </div>
+  </div>
+
+  <div class="enlaces">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/pacientes" routerLinkActive="activo">Pacientes</a>
+    <a routerLink="/medicos" routerLinkActive="activo">Médicos</a>
+    <a routerLink="/consultas" routerLinkActive="activo">Consultas</a>
+  </div>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

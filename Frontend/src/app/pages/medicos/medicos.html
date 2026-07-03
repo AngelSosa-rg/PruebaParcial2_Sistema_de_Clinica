@@ -1,0 +1,109 @@
+<div class="contenedor">
+  <div class="encabezado-pagina">
+    <div>
+      <span class="subtitulo">Módulo de médicos</span>
+      <h1>Gestión de Médicos</h1>
+    </div>
+  </div>
+
+  <div class="formulario">
+    <div class="titulo-seccion">
+      <div class="icono-seccion">🩺</div>
+      <div>
+        <h2>{{ editando ? 'Editar Médico' : 'Registrar Médico' }}</h2>
+        <p>Registra y administra los profesionales médicos de la clínica.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="guardarMedico()">
+      <div class="campo">
+        <label>Nombre</label>
+        <input 
+          type="text"
+          name="nombre"
+          [(ngModel)]="medico.nombre"
+          placeholder="Ingrese el nombre del médico">
+      </div>
+
+      <div class="campo">
+        <label>Especialidad</label>
+        <input 
+          type="text"
+          name="especialidad"
+          [(ngModel)]="medico.especialidad"
+          placeholder="Ingrese la especialidad">
+      </div>
+
+      <div class="campo">
+        <label>Teléfono</label>
+        <input 
+          type="text"
+          name="telefono"
+          [(ngModel)]="medico.telefono"
+          placeholder="Ingrese el teléfono">
+      </div>
+
+      <div class="campo">
+        <label>Email</label>
+        <input 
+          type="email"
+          name="email"
+          [(ngModel)]="medico.email"
+          placeholder="Ingrese el correo electrónico">
+      </div>
+
+      <div class="botones-form">
+        <button type="submit" class="btn-guardar">
+          {{ editando ? 'Actualizar médico' : 'Guardar médico' }}
+        </button>
+
+        <button type="button" class="btn-cancelar" (click)="limpiarFormulario()" *ngIf="editando">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="tabla">
+    <div class="titulo-seccion">
+      <div class="icono-seccion">🏥</div>
+      <div>
+        <h2>Lista de Médicos</h2>
+        <p>Consulta, edita o elimina los médicos registrados.</p>
+      </div>
+    </div>
+
+    <input 
+      type="text"
+      class="buscador"
+      placeholder="Buscar médico por nombre, especialidad, teléfono o email..."
+      [(ngModel)]="filtroMedico">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Especialidad</th>
+          <th>Teléfono</th>
+          <th>Email</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let m of medicosFiltrados()">
+          <td>{{ m.medicoId }}</td>
+          <td>{{ m.nombre }}</td>
+          <td>{{ m.especialidad }}</td>
+          <td>{{ m.telefono }}</td>
+          <td>{{ m.email }}</td>
+          <td>
+            <button class="btn-editar" (click)="editarMedico(m)">Editar</button>
+            <button class="btn-eliminar" (click)="eliminarMedico(m.medicoId!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

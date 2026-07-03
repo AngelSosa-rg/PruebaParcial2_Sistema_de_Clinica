@@ -1,0 +1,68 @@
+<div class="inicio-contenedor">
+
+  <section class="hero">
+    <div class="hero-texto">
+      <span class="etiqueta">Sistema de Gestión Clínica</span>
+      <h1>Administración médica moderna y eficiente</h1>
+      <p>
+        Gestiona pacientes, médicos y consultas desde una plataforma rápida,
+        organizada y fácil de usar.
+      </p>
+
+      <div class="acciones">
+        <a routerLink="/pacientes">Registrar paciente</a>
+        <a routerLink="/consultas" class="secundario">Agendar consulta</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="cruz">+</div>
+      <h3>Clínica Sosa</h3>
+      <p>Atención médica organizada, segura y confiable.</p>
+    </div>
+  </section>
+
+  <section class="resumen">
+    <div class="resumen-card pacientes">
+      <span>Pacientes</span>
+      <h2>{{ totalPacientes }}</h2>
+      <p>Registrados en el sistema</p>
+    </div>
+
+    <div class="resumen-card medicos">
+      <span>Médicos</span>
+      <h2>{{ totalMedicos }}</h2>
+      <p>Profesionales disponibles</p>
+    </div>
+
+    <div class="resumen-card consultas">
+      <span>Consultas</span>
+      <h2>{{ totalConsultas }}</h2>
+      <p>Consultas médicas registradas</p>
+    </div>
+  </section>
+
+  <section class="tarjetas">
+    <div class="tarjeta">
+      <div class="icono">👤</div>
+      <h2>Pacientes</h2>
+      <p>Administra datos personales, teléfonos y direcciones de los pacientes.</p>
+      <a routerLink="/pacientes">Gestionar pacientes</a>
+    </div>
+
+    <div class="tarjeta">
+      <div class="icono">🩺</div>
+      <h2>Médicos</h2>
+      <p>Registra médicos, especialidades, teléfonos y correos electrónicos.</p>
+      <a routerLink="/medicos">Gestionar médicos</a>
+    </div>
+
+    <div class="tarjeta">
+      <div class="icono">📋</div>
+      <h2>Consultas</h2>
+      <p>Agenda consultas, registra motivos, diagnósticos y tratamientos.</p>
+      <a routerLink="/consultas">Gestionar consultas</a>
+    </div>
+  </section>
+
+</div>
